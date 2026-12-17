@@ -5,6 +5,7 @@
 #include <string>
 using namespace pet;
 using Clock=std::chrono::steady_clock;
+constexpr wchar_t windowClass[]=L"NaiwaRocker";
 // Average premultiplied BGRA samples, including coverage on the silhouette.
 static unsigned box4(unsigned p,unsigned q,unsigned r,unsigned s){
  auto mean=[](unsigned a,unsigned b,unsigned c,unsigned d){
@@ -168,7 +169,7 @@ struct App{
   return self?self->event(h,m,w,l):DefWindowProcW(h,m,w,l);
  }
  void create(HINSTANCE instance){
-  WNDCLASSW c{};c.hInstance=instance;c.lpszClassName=L"MilkRocker";c.lpfnWndProc=dispatch;c.hCursor=LoadCursor(nullptr,IDC_ARROW);
+  WNDCLASSW c{};c.hInstance=instance;c.lpszClassName=windowClass;c.lpfnWndProc=dispatch;c.hCursor=LoadCursor(nullptr,IDC_ARROW);
   if(!RegisterClassW(&c)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)
    throw std::runtime_error("Window registration failed");
   auto popup=[&](HWND owner,DWORD extra){return CreateWindowExW(WS_EX_LAYERED|WS_EX_TOOLWINDOW|WS_EX_TOPMOST|extra,c.lpszClassName,
@@ -225,7 +226,7 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR args,int){
 #ifdef QA
   FILE* f=nullptr;fopen_s(&f,"../bin/failure.log","wt");if(f){fputs(e.what(),f);fclose(f);}
 #else
-  MessageBoxA(nullptr,e.what(),"Milk",MB_OK|MB_ICONERROR);
+  MessageBoxA(nullptr,e.what(),"Naiwa",MB_OK|MB_ICONERROR);
 #endif
   return 2;
  }

@@ -69,7 +69,7 @@ static int placementTrial(App& a,HINSTANCE h){
  for(int i=0;i<48;++i){
   // Repeated ownership and failure-unwind paths share these Layer destructors.
   Layer window;
-  window.make(W,H,CreateWindowExW(WS_EX_LAYERED,L"MilkRocker",L"",WS_POPUP,
+  window.make(W,H,CreateWindowExW(WS_EX_LAYERED,windowClass,L"",WS_POPUP,
                                   0,0,1,1,nullptr,nullptr,h,nullptr));
   window.show(0,0);
   if(i%2==0)window.close();

@@ -1,4 +1,10 @@
-# v1.0.0 验收
+# v1.0.1 验收
+
+重新构建后的 `Naiwa.exe` 通过八组 QA，包含模型校验、底座拖动、透明穿透、连续点按、24 组极限拖拽、静止休眠、六组窗口交互和 61 帧渲染检查。真实窗口回稳能量为 0，鼠标捕获释放，退出后窗口销毁。
+
+正式 ZIP 解压后只包含 `Naiwa.exe`。双击对应的独立进程可打开透明主窗口和阴影，正常退出码为 0。Defender 定向扫描未检出威胁。
+
+## v1.0.0 基线与复测方法
 
 基线为支持左键拖底座的上一版。使用同一台 Windows x64 电脑和 Direct3D 11 硬件渲染对照，保持 4× MSAA、8,439 顶点、16,400 三角面和 420 × 420 主承载窗口。待机时模型的可见主体约 158 × 244 像素。
 
@@ -16,7 +22,7 @@
 
 扫描结果仅代表受检文件和当时病毒库。正式版未做 Authenticode 签名。公开 ZIP 解压后的可执行文件与受检文件的 SHA-256 一致。
 
-## 复测
+### 复测
 
 从仓库根目录运行。窗口测试向测试实例投递消息。帧和日志保存在 `frames`、`half` 和 `qa`。
 
@@ -25,7 +31,7 @@
 if ($LASTEXITCODE) { throw "QA build failed" }
 New-Item -ItemType Directory -Force frames,half,qa | Out-Null
 foreach ($mode in 'verify-assets','placement','half','tap-test','depth-test','sleep','windows','regression') {
-    $test = Start-Process .\bin\Milk.exe -ArgumentList $mode -WorkingDirectory (Resolve-Path bin) -Wait -PassThru
+    $test = Start-Process .\bin\Naiwa.exe -ArgumentList $mode -WorkingDirectory (Resolve-Path bin) -Wait -PassThru
     if ($test.ExitCode) { throw "$mode failed ($($test.ExitCode))" }
 }
 ```
