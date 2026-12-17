@@ -1,0 +1,31 @@
+# v1.0.0 验收
+
+基线为支持左键拖底座的上一版。使用同一台 Windows x64 电脑和 Direct3D 11 硬件渲染对照，保持 4× MSAA、8,439 顶点、16,400 三角面和 420 × 420 主承载窗口。待机时模型的可见主体约 158 × 244 像素。
+
+| 检查 | 实测输出 |
+| --- | --- |
+| 内嵌模型解析 | 13 项无效数据全部按预期拒绝，包括空数据、截断、非法索引、非有限坐标和非法骨骼数据 |
+| PE 与恶意软件扫描 | x64，启用 ASLR 和 DEP。仅导入 Windows 系统 DLL。Microsoft Defender 签名 1.467.37.0，定向扫描退出码 0，未检出威胁 |
+| 半尺寸与真实窗口 | 19 项断言通过，覆盖透明穿透、捕获打断、越界坐标、底座拖动、鼠标按钮冲突和松手释放 |
+| 点按与拖拽 | 6 组点按频率、24 组极限拖动、6 组实机交互通过。实机最终能量 0、回看屏幕、已释放捕获并销毁窗口 |
+| 拖底座开销 | 同一构建内 300 次移动，强制完整重绘 610.9 ms，仅移两层窗口 230.3 ms。两层的像素一致，坐标匹配 |
+| 资源 | 48 次图层创建与销毁，USER 3 → 3，GDI 4 → 4。正式版空闲 1,150 ms 内记录到 0 ms CPU 时间，正常退出码 0 |
+| 画面回归 | 61 帧的 Alpha 逐像素一致。模型、着色器、动作测点和待机顶点、法线缓冲一致。变化的 RGB 像素约 0.031%，低于两次基线运行间的 0.035% |
+
+扫描结果仅代表受检文件和当时病毒库。正式版未做 Authenticode 签名；动态资源检查覆盖上述测试过程。
+
+## 复测
+
+从仓库根目录运行。窗口测试向测试实例投递消息。帧和日志保存在 `frames`、`half` 和 `qa`。
+
+```powershell
+.\src\build.cmd /DQA
+if ($LASTEXITCODE) { throw "QA build failed" }
+New-Item -ItemType Directory -Force frames,half,qa | Out-Null
+foreach ($mode in 'verify-assets','placement','half','tap-test','depth-test','sleep','windows','regression') {
+    $test = Start-Process .\bin\Milk.exe -ArgumentList $mode -WorkingDirectory (Resolve-Path bin) -Wait -PassThru
+    if ($test.ExitCode) { throw "$mode failed ($($test.ExitCode))" }
+}
+```
+
+重新执行 `.\src\build.cmd` 会生成无测试入口的正式版。

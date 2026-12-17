@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: #262b1e;
+  background: #f7f6ef;
+  line-height: 1.65;
+}
+body { margin: 0; }
+main { width: min(1120px, 100% - 56px); margin: 0 auto; }
+.hero {
+  padding: 64px 0 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 94px);
+}
+.platform { color: #526245; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+h1 { font-size: clamp(54px, 8vw, 108px); margin: .13em 0 .3em; letter-spacing: -.055em; line-height: .99; }
+.intro { max-width: 30ch; font-size: 18px; color: #505747; margin-bottom: 25px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+a { color: #375139; text-underline-offset: .22em; }
+.download {
+  padding: 12px 17px;
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  color: #fff;
+  background: #314c37;
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.download:hover { background: #243b2a; }
+a:focus-visible, video:focus-visible { outline: 3px solid #705116; outline-offset: 4px; }
+.note { color: #596051; font-size: 14px; }
+.portrait {
+  min-height: 455px;
+  border-radius: 34px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 47%, #eef3d9 8%, #d9e3cb 72%);
+}
+.portrait img { width: min(268px, 100%); height: auto; }
+.demo {
+  border-top: 1px solid #d9ddcf;
+  padding: 44px 0 64px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: start;
+  gap: clamp(24px, 5vw, 60px);
+}
+h2 { font-size: 30px; margin: 0; }
+.demo p, dd { color: #505747; }
+dl { margin: 20px 0 0; }
+dl div { padding: 8px 0; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+video { width: 100%; height: auto; display: block; border-radius: 15px; background: #eef0e7; }
+@media (max-width: 680px) {
+  main { width: calc(100% - 36px); }
+  .hero, .demo { grid-template-columns: 1fr; padding-top: 32px; padding-bottom: 36px; }
+  .portrait { min-height: 0; padding: 20px; }
+  .portrait img { width: min(210px, 100%); }
+}

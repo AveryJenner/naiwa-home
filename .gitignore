@@ -1,0 +1,6 @@
+/bin/
+/dist/
+/frames/
+/half/
+/qa/
+/.playwright-cli/
