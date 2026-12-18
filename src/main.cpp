@@ -170,6 +170,7 @@ struct App{
  }
  void create(HINSTANCE instance){
   WNDCLASSW c{};c.hInstance=instance;c.lpszClassName=windowClass;c.lpfnWndProc=dispatch;c.hCursor=LoadCursor(nullptr,IDC_ARROW);
+  c.hIcon=LoadIconW(instance,MAKEINTRESOURCEW(201));
   if(!RegisterClassW(&c)&&GetLastError()!=ERROR_CLASS_ALREADY_EXISTS)
    throw std::runtime_error("Window registration failed");
   auto popup=[&](HWND owner,DWORD extra){return CreateWindowExW(WS_EX_LAYERED|WS_EX_TOOLWINDOW|WS_EX_TOPMOST|extra,c.lpszClassName,

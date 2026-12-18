@@ -2,3 +2,4 @@
 101 RCDATA "model.bin"
 102 RCDATA "matte.hlsl"
 1 RT_MANIFEST "naiwa.manifest"
+201 ICON "naiwa.ico"

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme-cover.png" width="920" alt="奶蛙 · 弹簧马，Windows x64 v1.0.1。点一下，就晃起来。">
+  <img src="docs/readme-cover.png" width="920" alt="奶蛙 · 弹簧马，Windows x64 v1.0.2。点一下，就晃起来。">
 </p>
 
 <p align="center">
@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AveryJenner/naiwa-home/releases/download/v1.0.1/NaiwaHome-Windows-x64.zip"><img src="docs/download-windows.png" width="224" alt="下载 Windows x64 版 ZIP"></a>
+  <a href="https://github.com/AveryJenner/naiwa-home/releases/download/v1.0.2/NaiwaHome-Windows-x64.zip"><img src="docs/download-windows.png" width="224" alt="下载 Windows x64 版 ZIP"></a>
 </p>
 
 <p align="center">
   解压后双击 <code>Naiwa.exe</code>。<br>
-  <a href="https://github.com/AveryJenner/naiwa-home/releases/tag/v1.0.1">发布记录与 SHA-256</a>
+  <a href="https://github.com/AveryJenner/naiwa-home/releases/tag/v1.0.2">发布记录与 SHA-256</a>
 </p>
 
 ## 实机演示
