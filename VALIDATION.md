@@ -1,4 +1,10 @@
-# v1.0.3 验收
+# v1.0.4 验收
+
+恢复奶蛙向上拖拽的离鞍力。奶蛙抓握点与马把保持锁定，臀部相对小马抬升。抓住小马时可保持原来的前后摆动范围。
+
+八组上提对照测试全部通过。抓小马向上拖拽时的最大前后角为 0.856 rad，单独抓奶蛙上提时臀部相对座位最大升高 93.07 模型像素（约 46.5 世界垂直方向的半尺寸像素），最大手部固定误差小于 0.001 模型像素。48 组极限方向拖拽全部回稳，模型不越画面与地面。连续点按、半尺寸窗口与 61 帧回归通过。六组真实窗口输入实测确认向上拉奶蛙时髋部最大角 0.742 rad，松手后能量归零并恢复看向屏幕。
+
+## v1.0.3 验收
 
 改为仅包含奶蛙头部的透明图标，使用定稿模型实机渲染的眼睛、嘴和头部轮廓。检查全部九种 ICO 尺寸，确认 Windows Shell 能从解压后的程序提取图标，窗口也加载了图标。半尺寸交互、底座移动和 61 帧回归均为退出码 0。下载包中的 Naiwa.exe 启动及退出正常，Defender 扫描未检出威胁。
 
@@ -38,7 +44,7 @@ EXE 内嵌封面奶蛙图标，包含 16、20、24、32、40、48、64、128、2
 .\src\build.cmd /DQA
 if ($LASTEXITCODE) { throw "QA build failed" }
 New-Item -ItemType Directory -Force frames,half,qa | Out-Null
-foreach ($mode in 'verify-assets','placement','half','tap-test','depth-test','sleep','windows','regression') {
+foreach ($mode in 'verify-assets','placement','half','tap-test','upward','depth-test','sleep','windows','regression') {
     $test = Start-Process .\bin\Naiwa.exe -ArgumentList $mode -WorkingDirectory (Resolve-Path bin) -Wait -PassThru
     if ($test.ExitCode) { throw "$mode failed ($($test.ExitCode))" }
 }

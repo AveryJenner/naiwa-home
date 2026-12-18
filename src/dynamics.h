@@ -109,11 +109,14 @@ struct State {
    if(in.drag){
     // Project the two drag components onto separate spring axes.
     const float target=clamp(-in.dx/315.f,-.61f,.61f);
-    const float depthTarget=clamp(in.dy/340.f,-depthDragLimit,depthDragLimit);
+    const float rise=in.rider?clamp(-in.dy/194.f,0.f,1.f):0.f;
+    // Pulling the rider upward loads its body and pelvis around the fixed
+    // grip. The horse keeps the full front/back input when grabbed directly.
+    const float depthTarget=clamp(in.dy/340.f,-depthDragLimit,depthDragLimit)*(1-.72f*rise);
     Fd+=clamp(1020.f*(depthTarget-depth.q)-43.f*depth.v,-490.f,490.f);
     Ft+=clamp(1190*(target-t)-64*horse.v,-540.f,540.f);
-    Fb+=clamp(510*(.70f*target-b)-35*body.v,-460.f,460.f);
-    Fa+=clamp(860*(.30f*pos(target)-a)-49*hip.v,-670.f,670.f);
+    Fb+=clamp(510*(.70f*target+.65f*rise-b)-35*body.v,-460.f,460.f);
+    Fa+=clamp(860*(rise+.30f*pos(target)-a)-49*hip.v,-670.f,670.f);
     Fu+=clamp(-1080*u-56*heave.v,-480.f,480.f);
    }
    float at=Ft-.066f*2.15f*Fb;

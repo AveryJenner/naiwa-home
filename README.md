@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme-cover.png" width="920" alt="奶蛙 · 弹簧马，Windows x64 v1.0.3。点一下，就晃起来。">
+  <img src="docs/readme-cover.png" width="920" alt="奶蛙 · 弹簧马，Windows x64 v1.0.4。点一下，就晃起来。">
 </p>
 
 <p align="center">
@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AveryJenner/naiwa-home/releases/download/v1.0.3/NaiwaHome-Windows-x64.zip"><img src="docs/download-windows.png" width="224" alt="下载 Windows x64 版 ZIP"></a>
+  <a href="https://github.com/AveryJenner/naiwa-home/releases/download/v1.0.4/NaiwaHome-Windows-x64.zip"><img src="docs/download-windows.png" width="224" alt="下载 Windows x64 版 ZIP"></a>
 </p>
 
 <p align="center">
   解压后双击 <code>Naiwa.exe</code>。<br>
-  <a href="https://github.com/AveryJenner/naiwa-home/releases/tag/v1.0.3">发布记录与 SHA-256</a>
+  <a href="https://github.com/AveryJenner/naiwa-home/releases/tag/v1.0.4">发布记录与 SHA-256</a>
 </p>
 
 ## 实机演示
@@ -27,6 +27,7 @@
 | 操作 | 效果 |
 | --- | --- |
 | 点按奶蛙或小马 | 给弹簧一个推力 |
+| 向上拖奶蛙 | 臀部离开蓝鞍，双手保持抓握 |
 | 拖拽奶蛙或小马 | 沿鼠标方向摆动，松手回弹 |
 | 左键拖底座 | 移动整个桌宠和阴影 |
 | 右键点按桌宠 | 打开退出菜单 |

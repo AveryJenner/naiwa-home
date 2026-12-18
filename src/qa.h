@@ -100,6 +100,39 @@ static void landmark(V p){
 int test(App& a,HINSTANCE h,const wchar_t* mode){
  if(*mode==L'p')return placementTrial(a,h);
  if(*mode==L'v')return assetTrial(a.scene.cage);
+ if(*mode==L'u'){
+  std::ofstream out("../qa/lift.log");
+  const V horizontal{.78f,0,.62578f};
+  const V up=cross(V{-.602f,.272f,.7506f},horizontal);
+  int n=2000;
+  bool passed=true;
+  for(bool rider:{false,true})for(int dy:{-120,-240,-480,240}){
+   a.scene=Scene();a.scene.in.begin(rider,0,0,0);
+   V rest=hips;
+   float maxLift=0,maxHip=0,maxDepth=0,maxBind=0,minGround=0,top=840;
+   for(int t=0;t<900;t++){
+    if(t<84)a.scene.in.move(0,int(dy*smooth(t/48.f)));
+    else if(t==84)a.scene.in.cancel();
+    a.scene.advance();a.draw.m.deform(a.scene);
+    const State& s=a.scene.s;Pose pose(s);
+    maxLift=max(maxLift,pose.pelvis.y-rest.y);
+    maxHip=max(maxHip,s.hip.q);maxDepth=max(maxDepth,fabsf(s.depth.q));
+    for(const auto& part:a.draw.m.parts)for(int i=part.first;i<part.end;i++){
+     const V p=a.draw.m.data[i].p;
+     minGround=min(minGround,p.y);top=min(top,713-dot(p,up));
+     if(part.kind==8&&a.draw.m.source[i].t>=.99999f)
+      maxBind=max(maxBind,length(p-pose.horse(a.draw.m.source[i].p)));
+    }
+    if(t==78||t==110||t==160)snapshot(a,n++);
+   }
+   const bool lifted=rider&&dy<0;
+   passed&=a.scene.visuallyIdle()&&maxBind<.001f&&minGround>=-.05f&&top>=0
+         &&(lifted?maxLift>=(-dy==120?40.f:75.f):maxLift<.1f);
+   out<<"rider="<<rider<<" dy="<<dy<<" lift_model="<<maxLift<<" hip_rad="<<maxHip<<" depth_rad="<<maxDepth
+      <<" wrist_error="<<maxBind<<" min_y="<<minGround<<" screen_top="<<top<<" settled="<<a.scene.visuallyIdle()<<std::endl;
+  }
+  return passed?0:14;
+ }
  if(*mode==L't'){
   std::ofstream out("../qa/click.log");
   const V horizontal{.78f,0,.62578f};
@@ -147,15 +180,15 @@ int test(App& a,HINSTANCE h,const wchar_t* mode){
   const V horizontal{.78f,0,.62578f};
   const V up=cross(V{-.602f,.272f,.7506f},horizontal);
   float lowX=840,highX=0,lowY=840,highY=0,peakDepthIn=0,peakDepthOut=0,highMount=0;
-  for(int dx:{-540,-290,0,290,540})for(int dy:{-480,-240,0,240,480}){
+  for(bool rider:{false,true})for(int dx:{-540,-290,0,290,540})for(int dy:{-480,-240,0,240,480}){
    if(!dx&&!dy)continue;
    a.scene=Scene();
-   a.scene.in.begin(true,0,0,0);
+   a.scene.in.begin(rider,0,0,0);
    for(int t=0;t<1800;++t){
     if(t<72)a.scene.in.move(dx,dy);
     else if(t==72)a.scene.in.cancel();
     a.scene.advance();
-    if(dx==0){
+    if(!rider&&dx==0){
      peakDepthIn=max(peakDepthIn,-a.scene.s.depth.q);
      peakDepthOut=max(peakDepthOut,a.scene.s.depth.q);
     }
@@ -171,9 +204,9 @@ int test(App& a,HINSTANCE h,const wchar_t* mode){
      }
     }
    }
-   if(!a.scene.visuallyIdle()){out<<"not idle "<<dx<<" "<<dy<<" "<<a.scene.s.energy()<<" "<<a.scene.s.depth.q<<std::endl;return 6;}
+   if(!a.scene.visuallyIdle()){out<<"not idle "<<rider<<" "<<dx<<" "<<dy<<" "<<a.scene.s.energy()<<" "<<a.scene.s.depth.q<<std::endl;return 6;}
   }
-  out<<"24 full-range drags settled. Minimum ground clearance: "<<lower<<" at pitch / depth / heave "<<worst.x<<" "<<worst.y<<" "<<worst.z<<"\n";
+  out<<"48 full-range drags settled. Minimum ground clearance: "<<lower<<" at pitch / depth / heave "<<worst.x<<" "<<worst.y<<" "<<worst.z<<"\n";
   out<<"Bounds: "<<lowX<<" "<<highX<<" "<<lowY<<" "<<highY<<" peak depth: "<<peakDepthIn<<" "<<peakDepthOut<<" mount max y: "<<highMount<<"\n";
   return lower>=-.05f&&lowX>=0&&highX<840&&lowY>=0&&highY<840&&min(peakDepthIn,peakDepthOut)>.8f?0:7;
  }
